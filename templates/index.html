@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Homepage
+{% endblock %}
+
+{% block main %}
+    <h3 class="mb-4">Your Current Portfolio</h3>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered w-75 mx-auto">
+            <thead class="table-light">
+                <tr>
+                    <th class="text-start">Symbol</th>
+                    <th class="text-end">Shares</th>
+                    <th class="text-end">Current Price</th>
+                    <th class="text-end">Total Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in portfolio %}
+                <tr>
+                    <td class="text-start fw-semibold">{{ row.symbol }}</td>
+                    <td class="text-end">{{ row.share_count }}</td>
+                    <td class="text-end">{{ row.price | usd }}</td>
+                    <td class="text-end">{{ row.stock_value | usd }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="w-75 mx-auto mt-4">
+        <div class="d-flex justify-content-between">
+            <span>Current Balance</span>
+            <span>{{ balance | usd }}</span>
+        </div>
+        <div class="d-flex justify-content-between fw-bold border-top pt-2 mt-2">
+            <span>Grand Total</span>
+            <span>{{ grand_total | usd }}</span>
+        </div>
+    </div>
+
+{% endblock %}

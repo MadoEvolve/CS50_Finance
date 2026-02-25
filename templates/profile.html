@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Profile Setting
+{% endblock %}
+
+{% block main %}
+    <section>
+    <h3>Change Password</h3>
+    <form action="/profile" method="post">
+        <input type="hidden" name="action" value="password">
+        <div class="mb-3">
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" name="old_password" placeholder="Old Password" type="text">
+        </div>
+        <div class="mb-3">
+            <input class="form-control mx-auto w-auto" name="password" placeholder="New Password" type="password">
+        </div>
+        <div class="mb-3">
+            <input class="form-control mx-auto w-auto" name="confirmation" placeholder="Re-Enter Password" type="password">
+        </div>
+        <button class="btn btn-primary" type="submit">Update Password</button>
+    </form>
+    </section>
+
+    <section>
+        <h3>Top Up Balance</h3>
+        <form action="/profile" method="post">
+            <input type="hidden" name="action" value="topup">
+            <div class="mb-3">
+                <input autocomplete="off" class="form-control mx-auto w-auto" name="top_up" placeholder="Top Up Balance" type="number" min="1">
+            </div>
+            <button class="btn btn-primary" type="submit">Top Up Balance</button>
+        </form>
+    </section>
+{% endblock %}
